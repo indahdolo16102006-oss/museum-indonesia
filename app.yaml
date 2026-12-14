@@ -1,0 +1,9 @@
+kind: wasmer.io/App.v0
+name: museum-indonesia
+owner: indahdolo16102006-oss
+
+package: .
+
+volumes:
+  - name: museum-images
+    mount: /app/storage/app/public/koleksi
