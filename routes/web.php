@@ -6,6 +6,18 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\DashboardController;
 
+// MENAMPILKAN FOTO KOLEKSI DARI STORAGE
+Route::get('/storage/{path}', function ($path) {
+    abort_unless(str_starts_with($path, 'koleksi/'), 404);
+    abort_if(str_contains($path, '..'), 404);
+
+    $file = storage_path('app/public/' . $path);
+
+    abort_unless(is_file($file), 404);
+
+    return response()->file($file);
+})->where('path', '.*');
+
 // HALAMAN PUBLIK
 Route::get('/', [KoleksiController::class, 'index'])
     ->name('koleksi.index');
