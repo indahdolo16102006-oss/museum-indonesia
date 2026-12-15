@@ -66,10 +66,10 @@
                 <h6 class="fw-bold">Informasi Login Admin</h6>
                 <hr>
                 <p class="mb-1">
-                    <strong>Username:</strong> admin
+                    <strong>Username:</strong> indah
                 </p>
                 <p class="mb-0">
-                    <strong>Password:</strong> admin123
+                    <strong>Password:</strong> indah123
                 </p>
             </div>
 
