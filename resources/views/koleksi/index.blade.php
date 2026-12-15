@@ -802,7 +802,7 @@
         @endif
 
         <!-- PENCARIAN -->
-        <form action="{{ route('koleksi.index') }}" method="GET" class="mb-5">
+        <form action="{{ route('koleksi.index') }}#koleksi" method="GET" class="mb-5">
             <div class="input-group">
                 <input type="text"
                        name="cari"

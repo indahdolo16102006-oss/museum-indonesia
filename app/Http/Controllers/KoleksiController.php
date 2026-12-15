@@ -11,7 +11,7 @@ class KoleksiController extends Controller
     // HALAMAN PUBLIK
     public function index(Request $request)
     {
-        $search = $request->input('search');
+        $search = $request->input('cari');
 
         $koleksis = Koleksi::query()
             ->when($search, function ($query, $search) {
@@ -25,7 +25,8 @@ class KoleksiController extends Controller
             })
             ->latest()
             ->paginate(9)
-            ->withQueryString();
+            ->withQueryString()
+            ->fragment('koleksi');
 
         return view('koleksi.index', compact('koleksis', 'search'));
     }
@@ -40,7 +41,7 @@ class KoleksiController extends Controller
     // HALAMAN ADMIN
     public function adminIndex(Request $request)
     {
-        $search = $request->input('search');
+        $search = $request->input('cari');
 
         $koleksis = Koleksi::query()
             ->when($search, function ($query, $search) {
