@@ -14,8 +14,8 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@museum.com'],
             [
                 'name' => 'Administrator Museum',
-                'username' => 'inda',
-                'password' => Hash::make('inda123'),
+                'username' => 'indah',
+                'password' => Hash::make('indah123'),
             ]
         );
     }
