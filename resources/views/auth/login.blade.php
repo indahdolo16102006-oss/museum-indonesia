@@ -45,9 +45,9 @@
                 @csrf
 
                 <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control"
-                           value="{{ old('email') }}" required>
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control"
+                           value="{{ old('username') }}" required>
                 </div>
 
                 <div class="mb-3">
@@ -66,7 +66,7 @@
                 <h6 class="fw-bold">Informasi Login Admin</h6>
                 <hr>
                 <p class="mb-1">
-                    <strong>Email:</strong> admin@museum.com
+                    <strong>Username:</strong> admin
                 </p>
                 <p class="mb-0">
                     <strong>Password:</strong> admin123

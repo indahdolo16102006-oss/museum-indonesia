@@ -346,6 +346,7 @@
             }
         }
     </style>
+    <link href="https://cdn.datatables.net/2.1.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -420,120 +421,67 @@
         <div class="summary-card fade-in">
             <div>
                 <p class="mb-1">Total Data Koleksi</p>
-                <h3 id="totalKoleksi">{{ $koleksis->total() }}</h3>
+                <h3 id="totalKoleksi">{{ $koleksis->count() }}</h3>
                 <small>Jumlah seluruh data yang terdaftar</small>
             </div>
             <i class="bi bi-bank"></i>
         </div>
 
         <!-- TOOLBAR -->
-        <div class="toolbar">
-
-            <div class="search-box">
-                <i class="bi bi-search"></i>
-                <input type="text"
-                       id="searchCards"
-                       class="form-control"
-                       placeholder="Cari nama koleksi, kategori, asal...">
-            </div>
-
-            <div class="toolbar-actions d-flex gap-2">
-                <a href="{{ route('laporan.pdf') }}" class="btn btn-pdf">
-                    <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
-                </a>
-
-                <a href="{{ route('admin.koleksi.create') }}" class="btn btn-gold">
-                    <i class="bi bi-plus-lg me-1"></i> Tambah Koleksi
-                </a>
-            </div>
-
+        <div class="d-flex justify-content-end gap-2 my-3">
+            <a href="{{ route('laporan.pdf') }}" class="btn btn-pdf">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF
+            </a>
+            <a href="{{ route('admin.koleksi.create') }}" class="btn btn-gold">
+                <i class="bi bi-plus-lg me-1"></i> Tambah Koleksi
+            </a>
         </div>
 
-        <!-- DAFTAR KOLEKSI -->
-        <div class="row g-4" id="collectionGrid">
-
-            @forelse($koleksis as $koleksi)
-
-                <div class="col-lg-4 col-md-6 collection-item fade-in">
-                    <div class="collection-card">
-
-                        <div class="image-wrapper">
-                            @if($koleksi->gambar)
-                                <img src="{{ asset('storage/'.$koleksi->gambar) }}"
-                                     alt="{{ $koleksi->nama_koleksi }}"
-                                     loading="lazy">
-                            @else
-                                <div class="no-image">
-                                    <i class="bi bi-image"></i>
-                                    <span>Gambar belum tersedia</span>
-                                </div>
-                            @endif
-                        </div>
-
-                        <div class="card-body">
-
-                            <span class="category-badge">
-                                {{ $koleksi->kategori }}
-                            </span>
-
-                            <h5>{{ $koleksi->nama_koleksi }}</h5>
-
-                            <p class="info">
-                                <i class="bi bi-calendar3"></i>
-                                Tahun: {{ $koleksi->tahun ?? '-' }}
-                            </p>
-
-                            <p class="info">
-                                <i class="bi bi-geo-alt"></i>
-                                Asal: {{ $koleksi->asal_koleksi }}
-                            </p>
-
-                            <p class="info">
-                                <i class="bi bi-box-seam"></i>
-                                Lokasi: {{ $koleksi->lokasi_penyimpanan }}
-                            </p>
-
-                            <hr>
-
-                            <div class="d-flex gap-2">
-                                <a href="{{ route('admin.koleksi.edit', $koleksi->id) }}"
-                                   class="btn btn-edit btn-sm flex-fill">
-                                    <i class="bi bi-pencil-square me-1"></i> Edit
-                                </a>
-
-                                <a href="{{ route('admin.koleksi.hapus', $koleksi->id) }}"
-                                   class="btn btn-delete btn-sm flex-fill">
-                                    <i class="bi bi-trash me-1"></i> Hapus
-                                </a>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            @empty
-                <div class="col-12">
-                    <div class="empty-state">
-                        <i class="bi bi-archive"></i>
-                        <h5 class="mt-3">Belum Ada Koleksi</h5>
-                        <p>Silakan tambahkan data koleksi museum terlebih dahulu.</p>
-                        <a href="{{ route('admin.koleksi.create') }}" class="btn btn-gold">
-                            <i class="bi bi-plus-lg me-1"></i> Tambah Koleksi
-                        </a>
-                    </div>
-                </div>
-            @endforelse
-
-            <div class="col-12 text-center text-muted py-4 d-none" id="noSearchResult">
-                <i class="bi bi-search fs-2"></i>
-                <p class="mt-2">Koleksi yang kamu cari tidak ditemukan.</p>
+        <!-- TABEL KOLEKSI (DataTables) -->
+        <div class="bg-white text-dark rounded p-3 shadow-sm">
+            <div class="table-responsive">
+                <table id="tabelKoleksi" class="table table-striped table-bordered align-middle w-100">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Gambar</th>
+                            <th>Nama Koleksi</th>
+                            <th>Tahun</th>
+                            <th>Kategori</th>
+                            <th>Lokasi Penyimpanan</th>
+                            <th>Asal Koleksi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($koleksis as $koleksi)
+                            <tr>
+                                <td>{{ $koleksi->id }}</td>
+                                <td>
+                                    @if($koleksi->gambar)
+                                        <img src="{{ asset('storage/'.$koleksi->gambar) }}"
+                                             alt="{{ $koleksi->nama_koleksi }}"
+                                             width="80" class="rounded">
+                                    @else
+                                        -
+                                    @endif
+                                </td>
+                                <td>{{ $koleksi->nama_koleksi }}</td>
+                                <td>{{ $koleksi->tahun ?? '-' }}</td>
+                                <td>{{ $koleksi->kategori }}</td>
+                                <td>{{ $koleksi->lokasi_penyimpanan }}</td>
+                                <td>{{ $koleksi->asal_koleksi }}</td>
+                                <td class="text-nowrap">
+                                    <a href="{{ route('admin.koleksi.edit', $koleksi->id) }}"
+                                       class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="{{ route('admin.koleksi.hapus', $koleksi->id) }}"
+                                       class="btn btn-danger btn-sm">Hapus</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
-
-        </div>
-
-        <!-- PAGINATION -->
-        <div class="d-flex justify-content-center mt-4">
-            {{ $koleksis->links('pagination::bootstrap-5') }}
         </div>
 
         <div class="text-center text-muted small mt-4">
@@ -545,31 +493,19 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.bootstrap5.min.js"></script>
 
 <script>
     function toggleSidebar() {
         document.getElementById('sidebar').classList.toggle('show');
     }
 
-    const searchInput = document.getElementById('searchCards');
-
-    searchInput.addEventListener('input', function () {
-        const keyword = this.value.toLowerCase().trim();
-        const items = document.querySelectorAll('.collection-item');
-
-        let visibleCount = 0;
-
-        items.forEach(item => {
-            const content = item.textContent.toLowerCase();
-            const match = content.includes(keyword);
-
-            item.style.display = match ? '' : 'none';
-
-            if (match) visibleCount++;
-        });
-
-        document.getElementById('noSearchResult')
-            .classList.toggle('d-none', visibleCount !== 0);
+    new DataTable('#tabelKoleksi', {
+        order: [[0, 'desc']],
+        columnDefs: [{ targets: [1, 7], orderable: false, searchable: false }],
+        language: { url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/id.json' }
     });
 </script>
 

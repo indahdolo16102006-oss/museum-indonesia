@@ -54,8 +54,7 @@ class KoleksiController extends Controller
                 });
             })
             ->latest()
-            ->paginate(9)
-            ->withQueryString();
+            ->get();
 
         return view('admin.koleksi.index', compact('koleksis', 'search'));
     }
